@@ -1,0 +1,230 @@
+body {
+  margin: 0;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, rgba(224, 234, 252, 0.8) 0%, rgba(207, 222, 243, 0.8) 100%), url("https://images.unsplash.com/photo-1497215842964-222b430dc094?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #222;
+  min-height: 100vh;
+  padding: 30px;
+  padding-top: 100px;
+}
+
+header {
+  background: linear-gradient(90deg, rgba(0, 119, 163, 0.8) 60%, rgba(0, 198, 251, 0.9) 100%);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: fixed;
+  box-shadow: 0 4px 16px rgba(0, 119, 163, 0.25);
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  backdrop-filter: blur(5px);
+  width: 100%;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+}
+
+.logo {
+  height: 170px;
+  margin-right: 20px;
+  position: absolute;
+  left: 24px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+header h1, header h2 {
+  margin: 0;
+  font-size: 2rem;
+  text-align: center;
+  flex-grow: 1;
+  color: white;
+}
+
+h1, h2 {
+  color: #0077a3;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-top: 40px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+form {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  margin-bottom: 40px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #0077a3;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 119, 163, 0.2);
+  border-radius: 8px;
+  font-family: inherit;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 119, 163, 0.3);
+  border-color: #0077a3;
+}
+
+button {
+  background: linear-gradient(90deg, #0077a3 60%, #00c6fb 100%);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 32px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 119, 163, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #00c6fb 0%, #0077a3 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 119, 163, 0.25);
+}
+
+button i {
+  margin-right: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+th, td {
+  padding: 16px;
+  text-align: left;
+}
+
+th {
+  background: rgba(0, 119, 163, 0.2);
+  color: #0077a3;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+tr:hover {
+  background-color: rgba(0, 119, 163, 0.05);
+}
+
+td button {
+  background: linear-gradient(90deg, #cc0000 60%, #ff3333 100%);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+td button:hover {
+  background: linear-gradient(90deg, #ff3333 0%, #cc0000 100%);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  color: #0077a3;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.back-link i {
+  margin-right: 8px;
+}
+
+.back-link:hover {
+  color: #00c6fb;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  background-color: rgba(255, 165, 2, 0.2);
+  color: #ffa502;
+}
+
+.status-accepted {
+  background-color: rgba(46, 213, 115, 0.2);
+  color: #2ed573;
+}
+
+.status-rejected {
+  background-color: rgba(204, 0, 0, 0.2);
+  color: #cc0000;
+}

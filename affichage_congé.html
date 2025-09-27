@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des congés</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f5f7;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #005580;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #0077a3;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e0f7ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>📅 Liste des congés des employés</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Département</th>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>Type de congé</th>
+      </tr>
+    </thead>
+    <tbody id="conge-body">
+      <!-- les congés s'affichent ici -->
+    </tbody>
+  </table>
+
+  <script>
+    const conges = JSON.parse(localStorage.getItem("congesEmployes")) || [];
+    const tbody = document.getElementById("conge-body");
+
+    conges.forEach(conge => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${conge.nom}</td>
+        <td>${conge.departement}</td>
+        <td>${conge.dateDebut}</td>
+        <td>${conge.dateFin}</td>
+        <td>${conge.type}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

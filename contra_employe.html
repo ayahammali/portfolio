@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrat de l'Employé(e)</title>
+  <link rel="stylesheet" href="styles-documents.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .contrats-list {
+      margin-top: 30px;
+    }
+    
+    .contrats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contrats-table th,
+    .contrats-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .contrats-table th {
+      background-color: rgba(0, 119, 163, 0.2);
+      color: #0077a3;
+      font-weight: 600;
+    }
+    
+    .contrats-table tr:hover {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .contrats-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .btn-action {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    
+    .btn-view {
+      color: #0077a3;
+    }
+    
+    .btn-delete {
+      color: #e74c3c;
+    }
+    
+    .btn-view:hover, .btn-delete:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    
+    .message {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .message.success {
+      background-color: rgba(46, 213, 115, 0.2);
+      color: #2a865f;
+      border-left: 4px solid #2ed573;
+    }
+    
+    .message.error {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: #c0392b;
+      border-left: 4px solid #e74c3c;
+    }
+    
+    .no-data {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-style: italic;
+    }
+    
+    .tab-navigation {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .tab-button {
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--secondary-color);
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    
+    .tab-button.active {
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--primary-color);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png.png" alt="Logo" />
+      <h1>Dossier Administratif Employé(e)</h1>
+    </header>
+
+    <div class="page-header">
+      <i class="fas fa-file-contract"></i>
+      <h2>Contrat de Travail</h2>
+    </div>
+    
+    <div id="infoMessage" class="message"></div>
+    
+    <div class="tab-navigation">
+      <button id="newContratTab" class="tab-button active">Nouveau contrat</button>
+      <button id="existingContratsTab" class="tab-button">Contrats existants</button>
+    </div>
+
+    <div id="newContratContent" class="tab-content active">
+      <div class="card">
+        <div class="form-group">
+          <label for="employeIdSelect">Employé(e)</label>
+          <select id="employeIdSelect">
+            <option value="">Sélectionnez un employé</option>
+            <!-- Options seront ajoutées par JavaScript -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="posteInput">Poste</label>
+          <input type="text" id="posteInput" placeholder="Ex: Développeur Web" />
+        </div>
+
+        <div class="input-group">
+          <div class="form-group">
+            <label for="dateDebutInput">Date de début</label>
+            <input type="date" id="dateDebutInput" />
+          </div>
+
+          <div class="form-group">
+            <label for="dureeSelect">Durée du contrat</label>
+            <select id="dureeSelect">
+              <option value="">Sélectionnez une durée</option>
+              <option value="CDI">CDI</option>
+              <option value="CDD - 3 mois">CDD - 3 mois</option>
+              <option value="CDD - 6 mois">CDD - 6 mois</option>
+              <option value="CDD - 12 mois">CDD - 12 mois</option>
+              <option value="Stage - 2 mois">Stage - 2 mois</option>
+              <option value="Stage - 3 mois">Stage - 3 mois</option>
+              <option value="Stage - 6 mois">Stage - 6 mois</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="salaireInput">Salaire</label>
+          <input type="text" id="salaireInput" placeholder="Ex: 8000 DH" />
+        </div>
+        
+        <div class="form-group">
+          <label for="avantagesInput">Avantages</label>
+          <input type="text" id="avantagesInput" placeholder="Ex: Assurance maladie, tickets restaurant..." />
+        </div>
+
+        <div class="form-group">
+          <label for="conditionsInput">Conditions et clauses</label>
+          <textarea id="conditionsInput" placeholder="Ex: Horaires de travail 9h-18h, Congés 24 jours par an, etc."></textarea>
+        </div>
+
+        <div class="text-center mt-4">
+          <button id="genererBtn" class="btn">
+            <i class="fas fa-eye"></i> Aperçu du contrat
+          </button>
+          <button id="enregistrerBtn" class="btn" style="margin-left: 10px;">
+            <i class="fas fa-save"></i> Enregistrer le contrat
+          </button>
+        </div>
+      </div>
+
+      <div class="document-section" id="contratPreview" style="display: none;">
+        <h3 class="text-center mb-4">Aperçu du contrat</h3>
+        
+        <p><strong>Nom de l'employé :</strong> <span id="nom-affiche">__________</span></p>
+        <p><strong>Poste :</strong> <span id="poste-affiche">__________</span></p>
+        <p><strong>Date de début :</strong> <span id="date-affiche">__________</span></p>
+        <p><strong>Durée :</strong> <span id="duree-affiche">__________</span></p>
+        <p><strong>Salaire :</strong> <span id="salaire-affiche">__________</span></p>
+        <p><strong>Avantages :</strong> <span id="avantages-affiche">__________</span></p>
+        <p><strong>Conditions :</strong></p>
+        <ul id="conditions-affiche">
+          <li>__________</li>
+        </ul>
+        
+        <div class="text-center mt-4">
+          <p><em>Date de signature : <span id="date-signature">__________</span></em></p>
+          <p><em>Ce contrat est signé par l'employé(e) et l'entreprise.</em></p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="existingContratsContent" class="tab-content">
+      <div class="card contrats-list">
+        <h3><i class="fas fa-list"></i> Liste des contrats</h3>
+        
+        <table class="contrats-table">
+          <thead>
+            <tr>
+              <th>Employé</th>
+              <th>Poste</th>
+              <th>Date de début</th>
+              <th>Durée</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contratsList">
+            <!-- Contrats seront ajoutés par JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <a href="dossier_administratif.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Retour au dossier administratif
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Éléments du DOM
+      const employeIdSelect = document.getElementById('employeIdSelect');
+      const posteInput = document.getElementById('posteInput');
+      const dateDebutInput = document.getElementById('dateDebutInput');
+      const dureeSelect = document.getElementById('dureeSelect');
+      const salaireInput = document.getElementById('salaireInput');
+      const avantagesInput = document.getElementById('avantagesInput');
+      const conditionsInput = document.getElementById('conditionsInput');
+      const genererBtn = document.getElementById('genererBtn');
+      const enregistrerBtn = document.getElementById('enregistrerBtn');
+      const contratPreview = document.getElementById('contratPreview');
+      const infoMessage = document.getElementById('infoMessage');
+      
+      // Éléments de navigation par onglets
+      const newContratTab = document.getElementById('newContratTab');
+      const existingContratsTab = document.getElementById('existingContratsTab');
+      const newContratContent = document.getElementById('newContratContent');
+      const existingContratsContent = document.getElementById('existingContratsContent');
+      
+      // Gestion des onglets
+      newContratTab.addEventListener('click', function() {
+        newContratTab.classList.add('active');
+        existingContratsTab.classList.remove('active');
+        newContratContent.classList.add('active');
+        existingContratsContent.classList.remove('active');
+      });
+      
+      existingContratsTab.addEventListener('click', function() {
+        existingContratsTab.classList.add('active');
+        newContratTab.classList.remove('active');
+        existingContratsContent.classList.add('active');
+        newContratContent.classList.remove('active');
+        loadContrats(); // Recharger les contrats
+      });
+      
+      // Populer la liste des employés
+      function populateEmployes() {
+        // Dans une application réelle, cela viendrait d'une API ou base de données
+        // Pour cette démo, nous utilisons des données fictives
+        const employes = [
+          { id: 1, nom: "Aya Hammali" },
+          { id: 2, nom: "Mohammed Alami" },
+          { id: 3, nom: "Fatima Zahra" },
+          { id: 4, nom: "Ahmed Benjelloun" }
+        ];
+        
+        // Vider la liste
+        while (employeIdSelect.firstChild) {
+          employeIdSelect.removeChild(employeIdSelect.firstChild);
+        }
+        
+        // Ajouter l'option par défaut
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Sélectionnez un employé';
+        employeIdSelect.appendChild(defaultOption);
+        
+        // Ajouter les employés
+        employes.forEach(employe => {
+          const option = document.createElement('option');
+          option.value = employe.id;
+          option.textContent = employe.nom;
+          employeIdSelect.appendChild(option);
+        });
+      }
+      
+      // Charger les contrats existants
+      function loadContrats() {
+        const contrats = JSON.parse(localStorage.getItem("contratsList") || "[]");
+        const contratsList = document.getElementById('contratsList');
+        
+        // Vider la liste
+        contratsList.innerHTML = '';
+        
+        // Vérifier s'il y a des contrats
+        if (contrats.length === 0) {
+          contratsList.innerHTML = '<tr><td colspan="5" class="no-data">Aucun contrat enregistré</td></tr>';
+          return;
+        }
+        
+        // Remplir la liste
+        contrats.forEach((contrat, index) => {
+          const row = document.createElement('tr');
+          
+          // Formater la date
+          const dateDebut = new Date(contrat.dateDebut).toLocaleDateString('fr-FR');
+          
+          row.innerHTML = `
+            <td>${contrat.employeNom}</td>
+            <td>${contrat.poste}</td>
+            <td>${dateDebut}</td>
+            <td>${contrat.duree}</td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-action btn-view" data-index="${index}"><i class="fas fa-eye"></i></button>
+                <button class="btn-action btn-delete" data-index="${index}"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          `;
+          
+          contratsList.appendChild(row);
+        });
+        
+        // Ajouter les écouteurs d'événements
+        document.querySelectorAll('.btn-view').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = this.getAttribute('data-index');
+            viewContrat(index);
+          });
+        });
+        
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = this.getAttribute('data-index');
+            deleteContrat(index);
+          });
+        });
+      }
+      
+      // Afficher un contrat existant
+      function viewContrat(index) {
+        const contrats = JSON.parse(localStorage.getItem("contratsList") || "[]");
+        const contrat = contrats[index];
+        
+        if (!contrat) return;
+        
+        // Basculer vers l'onglet Nouveau contrat
+        newContratTab.click();
+        
+        // Remplir le formulaire
+        employeIdSelect.value = contrat.employeId;
+        posteInput.value = contrat.poste;
+        dateDebutInput.value = contrat.dateDebut;
+        dureeSelect.value = contrat.duree;
+        salaireInput.value = contrat.salaire;
+        avantagesInput.value = contrat.avantages;
+        conditionsInput.value = contrat.conditions;
+        
+        // Générer l'aperçu
+        genererContrat();
+        
+        // Faire défiler vers le haut
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      
+      // Supprimer un contrat
+      function deleteContrat(index) {
+        if (!confirm("Êtes-vous sûr de vouloir supprimer ce contrat ?")) return;
+        
+        let contrats = JSON.parse(localStorage.getItem("contratsList") || "[]");
+        
+        // Supprimer le contrat
+        contrats.splice(index, 1);
+        
+        // Sauvegarder
+        localStorage.setItem("contratsList", JSON.stringify(contrats));
+        
+        // Recharger la liste
+        loadContrats();
+        
+        // Afficher un message
+        showMessage("Contrat supprimé avec succès.", "success");
+      }
+      
+      // Générer l'aperçu du contrat
+      function genererContrat() {
+        const employeNom = employeIdSelect.options[employeIdSelect.selectedIndex]?.text || "__________";
+        const poste = posteInput.value || "__________";
+        const dateDebut = dateDebutInput.value ? new Date(dateDebutInput.value).toLocaleDateString('fr-FR') : "__________";
+        const duree = dureeSelect.value || "__________";
+        const salaire = salaireInput.value ? `${salaireInput.value}` : "__________";
+        const avantages = avantagesInput.value || "__________";
+        const conditions = conditionsInput.value;
+        
+        // Date de signature (aujourd'hui)
+        const dateSignature = new Date().toLocaleDateString('fr-FR');
+        
+        // Remplir l'aperçu
+        document.getElementById('nom-affiche').textContent = employeNom;
+        document.getElementById('poste-affiche').textContent = poste;
+        document.getElementById('date-affiche').textContent = dateDebut;
+        document.getElementById('duree-affiche').textContent = duree;
+        document.getElementById('salaire-affiche').textContent = salaire;
+        document.getElementById('avantages-affiche').textContent = avantages;
+        document.getElementById('date-signature').textContent = dateSignature;
+        
+        // Remplir les conditions
+        const conditionsList = document.getElementById('conditions-affiche');
+        conditionsList.innerHTML = '';
+        
+        if (conditions.trim()) {
+          const lines = conditions.split('\n');
+          lines.forEach(line => {
+            if (line.trim()) {
+              const li = document.createElement('li');
+              li.textContent = line.trim();
+              conditionsList.appendChild(li);
+            }
+          });
+        } else {
+          conditionsList.innerHTML = '<li>__________</li>';
+        }
+        
+        // Afficher l'aperçu
+        contratPreview.style.display = 'block';
+      }
+      
+      // Enregistrer le contrat
+      function saveContrat() {
+        // Vérifier que l'employé est sélectionné
+        if (!employeIdSelect.value) {
+          alert("Veuillez sélectionner un employé.");
+          return;
+        }
+        
+        // Vérifier que les champs obligatoires sont remplis
+        if (!posteInput.value || !dateDebutInput.value || !dureeSelect.value) {
+          alert("Veuillez remplir tous les champs obligatoires.");
+          return;
+        }
+        
+        // Récupérer les valeurs
+        const employeId = employeIdSelect.value;
+        const employeNom = employeIdSelect.options[employeIdSelect.selectedIndex].text;
+        const poste = posteInput.value;
+        const dateDebut = dateDebutInput.value;
+        const duree = dureeSelect.value;
+        const salaire = salaireInput.value;
+        const avantages = avantagesInput.value;
+        const conditions = conditionsInput.value;
+        
+        // Créer l'objet contrat
+        const newContrat = {
+          id: Date.now(),
+          employeId,
+          employeNom,
+          poste,
+          dateDebut,
+          duree,
+          salaire,
+          avantages,
+          conditions
+        };
+        
+        // Récupérer la liste existante
+        let contrats = JSON.parse(localStorage.getItem("contratsList") || "[]");
+        
+        // Ajouter le nouveau contrat
+        contrats.push(newContrat);
+        
+        // Sauvegarder
+        localStorage.setItem("contratsList", JSON.stringify(contrats));
+        
+        // Mettre à jour l'interface
+        resetForm();
+        
+        // Afficher un message
+        showMessage("Contrat enregistré avec succès.", "success");
+        
+        // Basculer vers l'onglet des contrats existants et recharger la liste
+        existingContratsTab.click();
+      }
+      
+      // Réinitialiser le formulaire
+      function resetForm() {
+        employeIdSelect.value = '';
+        posteInput.value = '';
+        dateDebutInput.value = '';
+        dureeSelect.value = '';
+        salaireInput.value = '';
+        avantagesInput.value = '';
+        conditionsInput.value = '';
+        
+        // Cacher l'aperçu
+        contratPreview.style.display = 'none';
+      }
+      
+      // Afficher un message
+      function showMessage(text, type) {
+        infoMessage.textContent = text;
+        infoMessage.className = `message ${type}`;
+        infoMessage.style.display = 'block';
+        
+        // Masquer après 3 secondes
+        setTimeout(() => {
+          infoMessage.style.display = 'none';
+        }, 3000);
+      }
+      
+      // Événements
+      genererBtn.addEventListener('click', genererContrat);
+      enregistrerBtn.addEventListener('click', saveContrat);
+      
+      // Initialiser
+      populateEmployes();
+      loadContrats();
+    });
+  </script>
+</body>
+</html>
+
+  
+</body>
+</html>
+
+  <script>
+    function afficherContrat() {
+      const nom = document.getElementById("nom").value;
+      const poste = document.getElementById("poste").value;
+      const date = document.getElementById("date").value;
+      const duree = document.getElementById("duree").value;
+      const conditions = document.getElementById("conditions").value;
+
+      document.getElementById("nom-affiche").textContent = nom || "__________";
+      document.getElementById("poste-affiche").textContent = poste || "__________";
+      document.getElementById("date-affiche").textContent = date || "__________";
+      document.getElementById("duree-affiche").textContent = duree || "__________";
+
+      const conditionsList = document.getElementById("conditions-affiche");
+      conditionsList.innerHTML = ""; // clear old list
+      if (conditions.trim()) {
+        const items = conditions.split(",");
+        items.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item.trim();
+          conditionsList.appendChild(li);
+        });
+      } else {
+        conditionsList.innerHTML = "<li>__________</li>";
+      }
+    }
+  </script>
+
+</body>
+</html>

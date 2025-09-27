@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dossier Administratif</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f7f9fb; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    th { background-color: #0077a3; color: white; }
+    button {
+      background-color: #0077a3; color: white; border: none; padding: 6px 12px;
+      border-radius: 4px; cursor: pointer;
+    }
+    button:hover { background-color: #005f80; }
+  </style>
+</head>
+<body>
+  <h1></h1>
+  <table>
+    <thead>
+      <tr>
+    
+        <th>Nom de l’employé </th>
+        <th>CV</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+
+  <script>
+    // جلب قائمة المتربصين من localStorage
+    const stagiaires = JSON.parse(localStorage.getItem("stagiaires")) || [];
+
+    const tbody = document.getElementById("table-body");
+
+    stagiaires.forEach(stagiaire => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td>${stagiaire.nom}</td>
+        <td><button onclick="ouvrirCV('${encodeURIComponent(stagiaire.nom)}')">Voir CV</button></td>
+
+      `;
+
+      tbody.appendChild(tr);
+    });
+
+    function ouvrirCV(nom) {
+      window.location.href = `cv.html?nom=${nom}`;
+    }
+
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diplôme de l'Employé(e)</title>
+  <link rel="stylesheet" href="styles-documents.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png.png" alt="Logo" />
+      <h1>Dossier Administratif Employé(e)</h1>
+    </header>
+
+    <div class="page-header">
+      <i class="fas fa-graduation-cap"></i>
+      <h2>Diplômes & Certifications</h2>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="nom">Nom de l'employé(e)</label>
+        <input type="text" id="nom" placeholder="Ex: Aya Hammali" />
+      </div>
+
+      <div class="input-group">
+        <div class="form-group">
+          <label for="type">Type de diplôme</label>
+          <select id="type">
+            <option value="">Sélectionnez un type</option>
+            <option value="Licence">Licence</option>
+            <option value="Master">Master</option>
+            <option value="Doctorat">Doctorat</option>
+            <option value="Ingénieur">Ingénieur</option>
+            <option value="Technicien">Technicien</option>
+            <option value="Certification">Certification</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="specialite">Spécialité</label>
+          <input type="text" id="specialite" placeholder="Ex: Informatique, Management, etc." />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="form-group">
+          <label for="ecole">École / Université</label>
+          <input type="text" id="ecole" placeholder="Ex: ENSIAS, ISCAE, etc." />
+        </div>
+
+        <div class="form-group">
+          <label for="annee">Année d'obtention</label>
+          <input type="number" id="annee" min="1950" max="2030" placeholder="Ex: 2022" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fichier">Charger une copie du diplôme (PDF)</label>
+        <input type="file" id="fichier" accept=".pdf" />
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="previewBtn" class="btn">
+          <i class="fas fa-eye"></i> Aperçu
+        </button>
+        <button id="saveBtn" class="btn" style="margin-left: 10px;">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+
+    <div class="document-section" id="diplomePreview">
+      <h3 class="text-center mb-4">Aperçu des informations du diplôme</h3>
+      
+      <div class="card">
+        <p><strong>Nom de l'employé(e) :</strong> <span id="nom-affiche">__________</span></p>
+        <p><strong>Type de diplôme :</strong> <span id="type-affiche">__________</span></p>
+        <p><strong>Spécialité :</strong> <span id="specialite-affiche">__________</span></p>
+        <p><strong>École / Université :</strong> <span id="ecole-affiche">__________</span></p>
+        <p><strong>Année d'obtention :</strong> <span id="annee-affiche">__________</span></p>
+        <p><strong>Document :</strong> <span id="fichier-affiche">Non chargé</span></p>
+      </div>
+      
+      <div class="file-preview" id="documentPreviewPlaceholder">
+        <i class="fas fa-file-pdf"></i>
+        <p class="file-preview-message">Sélectionnez un fichier PDF pour visualiser l'aperçu</p>
+      </div>
+      
+      <iframe id="documentPreview" class="document-preview" style="display: none;"></iframe>
+    </div>
+
+    <a href="dossier_administratif.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Retour au dossier administratif
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const nomInput = document.getElementById('nom');
+      const typeSelect = document.getElementById('type');
+      const specialiteInput = document.getElementById('specialite');
+      const ecoleInput = document.getElementById('ecole');
+      const anneeInput = document.getElementById('annee');
+      const fichierInput = document.getElementById('fichier');
+      const previewBtn = document.getElementById('previewBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const diplomePreview = document.getElementById('diplomePreview');
+      const documentPreview = document.getElementById('documentPreview');
+      const documentPreviewPlaceholder = document.getElementById('documentPreviewPlaceholder');
+      
+      // Initialiser l'affichage
+      diplomePreview.style.display = 'none';
+      
+      // Afficher l'aperçu
+      previewBtn.addEventListener('click', function() {
+        document.getElementById('nom-affiche').textContent = nomInput.value || '__________';
+        document.getElementById('type-affiche').textContent = typeSelect.value || '__________';
+        document.getElementById('specialite-affiche').textContent = specialiteInput.value || '__________';
+        document.getElementById('ecole-affiche').textContent = ecoleInput.value || '__________';
+        document.getElementById('annee-affiche').textContent = anneeInput.value || '__________';
+        
+        // Afficher l'aperçu du fichier si disponible
+        if (fichierInput.files[0]) {
+          const file = fichierInput.files[0];
+          document.getElementById('fichier-affiche').textContent = file.name;
+          
+          // Si c'est un PDF, afficher dans l'iframe
+          if (file.type === 'application/pdf') {
+            const fileURL = URL.createObjectURL(file);
+            documentPreview.src = fileURL;
+            documentPreview.style.display = 'block';
+            documentPreviewPlaceholder.style.display = 'none';
+          }
+        } else {
+          document.getElementById('fichier-affiche').textContent = 'Non chargé';
+        }
+        
+        diplomePreview.style.display = 'block';
+      });
+      
+      // Sauvegarder le diplôme
+      saveBtn.addEventListener('click', function() {
+        // Vérifier que les champs obligatoires sont remplis
+        if (!nomInput.value || !typeSelect.value || !ecoleInput.value || !anneeInput.value) {
+          alert('Veuillez remplir tous les champs obligatoires.');
+          return;
+        }
+        
+        // Simuler l'enregistrement
+        alert('Diplôme enregistré avec succès !');
+        
+        // Réinitialiser le formulaire
+        nomInput.value = '';
+        typeSelect.value = '';
+        specialiteInput.value = '';
+        ecoleInput.value = '';
+        anneeInput.value = '';
+        fichierInput.value = '';
+        diplomePreview.style.display = 'none';
+        documentPreview.style.display = 'none';
+        documentPreviewPlaceholder.style.display = 'flex';
+        documentPreview.src = '';
+      });
+    });
+  </script>
+</body>
+</html>

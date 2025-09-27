@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offres d'emploi – Bimatech</title>
+  <link rel="stylesheet" href="stylerecruitment.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <img src="logo.png.png" alt="Logo de Bimatech" class="logo">
+      <h2>Gestion du Recrutement</h2>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1><i class="fas fa-briefcase"></i> Gestion des offres d'emploi</h1>
+
+    <form id="offre-form">
+      <label for="titre"><i class="fas fa-heading"></i> Titre du poste :</label>
+      <input type="text" id="titre" placeholder="Ex: Développeur Full Stack" required>
+
+      <label for="description"><i class="fas fa-align-left"></i> Description :</label>
+      <textarea id="description" rows="5" placeholder="Décrivez le poste et les responsabilités" required></textarea>
+
+      <label for="profil"><i class="fas fa-user-graduate"></i> Profil recherché :</label>
+      <input type="text" id="profil" placeholder="Ex: Ingénieur avec 3 ans d'expérience" required>
+
+      <label for="date"><i class="fas fa-calendar-alt"></i> Date limite :</label>
+      <input type="date" id="date" required>
+
+      <button type="submit"><i class="fas fa-plus-circle"></i> Ajouter l'offre</button>
+    </form>
+
+    <h2><i class="fas fa-list-ul"></i> Offres publiées</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Poste</th>
+          <th>Description</th>
+          <th>Profil</th>
+          <th>Deadline</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="liste-offres"></tbody>
+    </table>
+
+    <a href="accueil.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("offre-form");
+    const liste = document.getElementById("liste-offres");
+
+    let offres = JSON.parse(localStorage.getItem("offres")) || [];
+
+    function afficherOffres() {
+      liste.innerHTML = "";
+      offres.forEach((offre, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${offre.titre}</td>
+          <td>${offre.description}</td>
+          <td>${offre.profil}</td>
+          <td>${offre.date}</td>
+          <td>
+            <button onclick="supprimerOffre(${index})"><i class="fas fa-trash"></i> Supprimer</button>
+          </td>
+        `;
+        liste.appendChild(row);
+      });
+    }
+
+    function supprimerOffre(index) {
+      offres.splice(index, 1);
+      localStorage.setItem("offres", JSON.stringify(offres));
+      afficherOffres();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nouvelleOffre = {
+        titre: document.getElementById("titre").value,
+        description: document.getElementById("description").value,
+        profil: document.getElementById("profil").value,
+        date: document.getElementById("date").value
+      };
+
+      offres.push(nouvelleOffre);
+      localStorage.setItem("offres", JSON.stringify(offres));
+      form.reset();
+      afficherOffres();
+    });
+
+    afficherOffres();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion des congés</title>
+  <link rel="stylesheet" href="styleconges.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📆 Gestion des congés des employés</h1>
+
+    <form id="conge-form">
+      <label for="nom">Nom de l'employé :</label>
+      <input type="text" id="nom" required>
+
+      <label for="departement">Département / Poste :</label>
+      <input type="text" id="departement">
+
+      <label for="dateDebut">Date début congé :</label>
+      <input type="date" id="dateDebut" required>
+
+      <label for="dateFin">Date fin congé :</label>
+      <input type="date" id="dateFin" required>
+
+      <label for="type">Type de congé :</label>
+      <select id="type" required>
+        <option value="">-- Sélectionner --</option>
+        <option value="Annuel">Annuel</option>
+        <option value="Maladie">Maladie</option>
+        <option value="Exceptionnel">Exceptionnel</option>
+        <option value="Sans solde">Sans solde</option>
+      </select>
+
+      <button type="submit">➕ Enregistrer</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="scriptconges.js"></script>
+</body>
+</html>

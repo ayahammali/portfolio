@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Employé – Upload & Aperçu</title>
+  <link rel="stylesheet" href="styles-documents.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png.png" alt="Logo" />
+      <h1>Dossier Administratif Employé(e)</h1>
+    </header>
+
+    <div class="page-header">
+      <i class="fas fa-file-alt"></i>
+      <h2>CV & Attestations</h2>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="employeNom">Nom de l'employé(e)</label>
+        <input type="text" id="employeNom" placeholder="Ex: Aya Hammali" />
+      </div>
+
+      <div class="form-group">
+        <label for="typeDocument">Type de document</label>
+        <select id="typeDocument">
+          <option value="">Sélectionnez un type</option>
+          <option value="CV">Curriculum Vitae (CV)</option>
+          <option value="Attestation de travail">Attestation de travail</option>
+          <option value="Lettre de recommandation">Lettre de recommandation</option>
+          <option value="Autre">Autre document</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="documentFile">Sélectionner un fichier (PDF, DOC, DOCX)</label>
+        <input type="file" id="documentFile" accept=".pdf,.doc,.docx" />
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="previewBtn" class="btn">
+          <i class="fas fa-eye"></i> Aperçu du document
+        </button>
+      </div>
+    </div>
+
+    <div class="document-section">
+      <h3 class="text-center mb-4">Aperçu du document</h3>
+      
+      <div class="file-preview" id="documentPreviewPlaceholder">
+        <i class="fas fa-file-alt"></i>
+        <p class="file-preview-message">Sélectionnez un fichier pour visualiser l'aperçu</p>
+      </div>
+      
+      <iframe id="documentPreview" class="document-preview" style="display: none;"></iframe>
+      
+      <div class="text-center mt-4">
+        <button id="saveBtn" class="btn">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+
+    <a href="dossier_administratif.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Retour au dossier administratif
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const employeNomInput = document.getElementById('employeNom');
+      const typeDocumentSelect = document.getElementById('typeDocument');
+      const documentFileInput = document.getElementById('documentFile');
+      const previewBtn = document.getElementById('previewBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const documentPreview = document.getElementById('documentPreview');
+      const documentPreviewPlaceholder = document.getElementById('documentPreviewPlaceholder');
+      
+      // Afficher un aperçu du document
+      previewBtn.addEventListener('click', function() {
+        if (!documentFileInput.files[0]) {
+          alert('Veuillez sélectionner un fichier à visualiser.');
+          return;
+        }
+        
+        const file = documentFileInput.files[0];
+        const fileURL = URL.createObjectURL(file);
+        
+        documentPreview.src = fileURL;
+        documentPreview.style.display = 'block';
+        documentPreviewPlaceholder.style.display = 'none';
+      });
+      
+      // Sauvegarder le document
+      saveBtn.addEventListener('click', function() {
+        // Vérifier que tous les champs sont remplis
+        if (!employeNomInput.value || !typeDocumentSelect.value || !documentFileInput.files[0]) {
+          alert('Veuillez remplir tous les champs et sélectionner un fichier.');
+          return;
+        }
+        
+        // Simuler l'enregistrement (dans une application réelle, cela enverrait le fichier au serveur)
+        alert('Document enregistré avec succès !');
+        
+        // Réinitialiser le formulaire
+        employeNomInput.value = '';
+        typeDocumentSelect.value = '';
+        documentFileInput.value = '';
+        documentPreview.style.display = 'none';
+        documentPreviewPlaceholder.style.display = 'flex';
+        documentPreview.src = '';
+      });
+    });
+  </script>
+</body>
+</html>

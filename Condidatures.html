@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidatures – Bimatech</title>
+  <link rel="stylesheet" href="stylerecruitment.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <img src="logo.png.png" alt="Logo de Bimatech" class="logo">
+      <h2>Gestion du Recrutement</h2>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1><i class="fas fa-file-alt"></i> Gestion des candidatures</h1>
+
+    <form id="candidature-form">
+      <label for="nom"><i class="fas fa-user"></i> Nom complet :</label>
+      <input type="text" id="nom" placeholder="Ex: Mohamed Ben Salah" required>
+
+      <label for="email"><i class="fas fa-envelope"></i> Email :</label>
+      <input type="email" id="email" placeholder="Ex: mohamed@exemple.com" required>
+
+      <label for="poste"><i class="fas fa-briefcase"></i> Poste visé :</label>
+      <input type="text" id="poste" placeholder="Ex: Développeur Full Stack" required>
+
+      <label for="statut"><i class="fas fa-tasks"></i> Statut :</label>
+      <select id="statut" required>
+        <option value="En cours">En cours</option>
+        <option value="Accepté">Accepté</option>
+        <option value="Refusé">Refusé</option>
+      </select>
+
+      <button type="submit"><i class="fas fa-plus-circle"></i> Ajouter la candidature</button>
+    </form>
+
+    <h2><i class="fas fa-list-ul"></i> Liste des candidatures</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Poste</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="liste-candidatures"></tbody>
+    </table>
+
+    <a href="accueil.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("candidature-form");
+    const liste = document.getElementById("liste-candidatures");
+
+    let candidatures = JSON.parse(localStorage.getItem("candidatures")) || [];
+
+    function afficherCandidatures() {
+      liste.innerHTML = "";
+      candidatures.forEach((candidature, index) => {
+        const row = document.createElement("tr");
+        
+        // Définir la classe de statut pour le badge
+        let statusClass = "";
+        if (candidature.statut === "Accepté") {
+          statusClass = "status-accepted";
+        } else if (candidature.statut === "Refusé") {
+          statusClass = "status-rejected";
+        } else {
+          statusClass = "status-pending";
+        }
+        
+        row.innerHTML = `
+          <td>${candidature.nom}</td>
+          <td>${candidature.email}</td>
+          <td>${candidature.poste}</td>
+          <td><span class="status-badge ${statusClass}">${candidature.statut}</span></td>
+          <td><button onclick="supprimerCandidature(${index})"><i class="fas fa-trash"></i> Supprimer</button></td>
+        `;
+        liste.appendChild(row);
+      });
+    }
+
+    function supprimerCandidature(index) {
+      candidatures.splice(index, 1);
+      localStorage.setItem("candidatures", JSON.stringify(candidatures));
+      afficherCandidatures();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nouvelleCandidature = {
+        nom: document.getElementById("nom").value,
+        email: document.getElementById("email").value,
+        poste: document.getElementById("poste").value,
+        statut: document.getElementById("statut").value
+      };
+
+      candidatures.push(nouvelleCandidature);
+      localStorage.setItem("candidatures", JSON.stringify(candidatures));
+      form.reset();
+      afficherCandidatures();
+    });
+
+    afficherCandidatures();
+  </script>
+</body>
+</html>
